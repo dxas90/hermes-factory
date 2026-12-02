@@ -227,6 +227,29 @@ Read first line of JOB_FOLDER/decision.md:
 
 ### Step 8: Open PR/MR
 
+Write the PR/MR body to JOB_FOLDER/pr-body.md first, using this template:
+
+```markdown
+## Summary
+
+<diagram: pseudocode, call tree, component tree, file tree, or mermaid — pick the
+smallest view that makes the key change clear. Use diff-sketch when most context exists.>
+
+## Evidence
+
+- **Before:** <failing test run / wrong output / screenshot>
+  **After:** <passing test run / correct output / screenshot>
+
+## Merge Danger
+
+**Door:** one-way | two-way
+
+**Blast Radius:** <one word — e.g. additive, contained, breaking>
+<one sentence on what could go wrong if this merges and needs rollback>
+```
+
+Then open the PR/MR:
+
     $FACTORY open-pr OWNER/REPO --body-file JOB_FOLDER/pr-body.md [--draft]
 
 Pushes the branch, opens the PR/MR, marks job done. Reports the PR/MR URL.
@@ -234,10 +257,18 @@ Pushes the branch, opens the PR/MR, marks job done. Reports the PR/MR URL.
 **This is the end of the run. Stop here. Do not start another issue.**
 Print the PR/MR URL, print `$FACTORY monitor` output, then wait for the user.
 
+## /factory retro OWNER/REPO
+
+After any run (good or bad), load the `factory-retro` skill and run it.
+It reads the last job's files and proposes targeted improvements to the target
+repo's AGENTS.md, checks.sh, and coding standards. Presents candidates ordered
+by severity; waits for your approval before changing anything.
+
+    /factory retro OWNER/REPO   # after a run
+
 ## /factory schedule OWNER/REPO
 
 Sets up a Hermes cron job to drain the queue automatically.
-NOTE: `/factory schedule` is NOT a factory.py command. It is an orchestrator
 workflow that calls `install-precheck` and creates a Hermes cron job.
 
 1. Resolve the actual OWNER/REPO (never use a placeholder).
